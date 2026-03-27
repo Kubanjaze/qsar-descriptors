@@ -36,6 +36,22 @@ Outputs: qsar_results.csv, ridge_coefficients.csv, qsar_plot.png
 | MolMR | -0.297 | Larger molar refractivity → lower pIC50 |
 | RotBonds | -0.289 | More flexible → lower pIC50 |
 
+## Key Concepts
+- RDKit 2D molecular descriptors (12 properties: MW, LogP, TPSA, HBD, HBA, etc.)
+- Ridge, Lasso, ElasticNet regression with StandardScaler preprocessing
+- LOO-CV for model comparison on small dataset (n=45)
+- Interpretable coefficients from Ridge for SAR insight
+
+## Verification Checklist
+- [x] Ridge R² = 0.812 (beats ECFP4 RF baseline of 0.729)
+- [x] Top descriptors: HBA (negative), TPSA (positive), LogP (positive)
+- [x] qsar_results.csv, ridge_coefficients.csv, qsar_plot.png saved to output/
+- [x] 4 models compared: Ridge, Lasso, ElasticNet, RF
+
+## Risks
+- 12 descriptors with 45 samples is still a relatively high descriptor-to-sample ratio for linear models
+- Scaled coefficients assume linear relationships; non-linear descriptor-activity relationships may be missed
+
 ## Key Insights
 - Ridge with 12 descriptors (R²=0.812) **outperforms** ECFP4 RF with 2048 bits (R²=0.729)
 - Interpretable model beats the complex fingerprint model on this 45-compound dataset
